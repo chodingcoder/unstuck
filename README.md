@@ -17,6 +17,8 @@ In your project folder, with Node.js 22 or later:
 npx unstuck
 ```
 
+> Not on npm yet: `npx github:chodingcoder/unstuck` runs the same command straight from this repository.
+
 A small help window opens.
 
 1. Press **Share your screen** and pick the screen, the window or the browser tab where you are stuck.
