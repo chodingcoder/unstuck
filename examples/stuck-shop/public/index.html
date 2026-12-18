@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stuck Shop</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Stuck Shop</h1>
+      <nav><a href="/">Home</a><a href="/">Cart</a></nav>
+    </header>
+    <main>
+      <h2>Your cart</h2>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Price</th><th>Count</th><th>Sum</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="total">Total: <strong id="total">…</strong></p>
+    </main>
+    <!-- Shows uncaught errors on the page, the way dev servers do. -->
+    <pre id="error" hidden></pre>
+    <script>
+      const box = document.getElementById('error');
+      const show = (title, where) => {
+        box.hidden = false;
+        box.textContent = `${title}\n    at ${where}`;
+      };
+      addEventListener('error', (e) => show(`Uncaught ${e.error?.name ?? 'Error'}: ${e.message.replace(/^Uncaught \w+: /, '')}`, `${e.filename.split('/').pop()}:${e.lineno}:${e.colno}`));
+      addEventListener('unhandledrejection', (e) => {
+        const at = /\/([\w.-]+:\d+:\d+)/.exec(e.reason?.stack ?? '')?.[1] ?? 'unknown';
+        show(`Uncaught (in promise) ${e.reason?.name ?? 'Error'}: ${e.reason?.message ?? e.reason}`, at);
+      });
+    </script>
+    <script type="module" src="cart.js"></script>
+  </body>
+</html>

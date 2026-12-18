@@ -1,0 +1,278 @@
+<!doctype html>
+<!-- Lays out the frames that scripts/record-demo.js recorded: the shared screen on the left, the help window on the right.
+     scripts/make-demo.js opens this page in a headless browser, calls demo.show(i) and takes a picture of each frame. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>unstuck demo</title>
+    <style>
+      :root {
+        --ink: #14162b;
+        --muted: #5d6280;
+        --accent: #5046e5;
+        --w: 1000px;
+        --h: 640px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        position: relative;
+        width: var(--w);
+        height: var(--h);
+        margin: 0;
+        overflow: hidden;
+        font-family: 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+        color: var(--ink);
+        background: #eff0f8;
+      }
+      .left {
+        position: absolute;
+        top: 0;
+        left: 36px;
+        width: 440px;
+        height: var(--h);
+      }
+      .brand {
+        position: absolute;
+        top: 30px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 21px;
+        font-weight: 700;
+      }
+      .brand img {
+        width: 30px;
+        height: 30px;
+      }
+      .step {
+        position: absolute;
+        top: 96px;
+        right: 0;
+        left: 0;
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .step .n {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        margin-top: 2px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+      .step .cap {
+        font-size: 27px;
+        font-weight: 700;
+        line-height: 1.28;
+        letter-spacing: -0.01em;
+        word-break: keep-all;
+      }
+      .cap code {
+        padding: 1px 7px;
+        font-family: 'Cascadia Mono', Consolas, Menlo, monospace;
+        font-size: 0.86em;
+        background: #dfe1f3;
+        border-radius: 6px;
+      }
+      .frame {
+        overflow: hidden;
+        background: #fff;
+        border-radius: 10px;
+        /* No soft shadow: a gif has 256 colours, and a blurred shadow turns into steps. */
+        box-shadow:
+          0 0 0 1px #cdd0e0,
+          0 4px 0 #dcdeeb;
+      }
+      .bar {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        height: 26px;
+        padding: 0 10px;
+        font-size: 11px;
+        color: var(--muted);
+        background: #e3e5f1;
+      }
+      .bar i {
+        width: 9px;
+        height: 9px;
+        background: #c2c6d9;
+        border-radius: 50%;
+      }
+      .bar span {
+        margin-left: 8px;
+      }
+      .bar span.address {
+        padding: 2px 10px;
+        background: #fff;
+        border-radius: 6px;
+      }
+      .screen {
+        position: absolute;
+        top: 262px;
+        left: 0;
+        width: 440px;
+      }
+      .screen img {
+        display: block;
+        width: 440px;
+        height: 247.5px;
+      }
+      .label {
+        position: absolute;
+        top: 546px;
+        left: 2px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .foot {
+        position: absolute;
+        bottom: 20px;
+        left: 2px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .help {
+        position: absolute;
+        top: 17px;
+        left: 508px;
+        width: 460px;
+      }
+      .help img {
+        display: block;
+        width: 460px;
+        height: 580px;
+      }
+
+      /* The still picture for the top of the repository page: 1280×640. */
+      body.hero {
+        --w: 1280px;
+        --h: 640px;
+      }
+      .hero .left {
+        left: 64px;
+        width: 620px;
+      }
+      .hero .brand {
+        top: 44px;
+        font-size: 24px;
+      }
+      .hero .step {
+        top: 112px;
+        display: block;
+      }
+      .hero .step .n {
+        display: none;
+      }
+      .hero .step .cap {
+        font-size: 50px;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+      .hero .sub {
+        display: block;
+      }
+      .sub {
+        display: none;
+        margin-top: 18px;
+        font-size: 21px;
+        font-weight: 400;
+        line-height: 1.45;
+        color: var(--muted);
+        letter-spacing: 0;
+        word-break: keep-all;
+      }
+      .hero .screen {
+        top: 372px;
+        width: 400px;
+      }
+      .hero .screen img {
+        width: 400px;
+        height: 225px;
+      }
+      .hero .label {
+        top: 372px;
+        left: 424px;
+        width: 190px;
+        font-size: 15px;
+        line-height: 1.5;
+        white-space: pre-line;
+      }
+      .hero .foot {
+        display: none;
+      }
+      .hero .help {
+        top: 17px;
+        left: 760px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="left">
+      <div class="brand"><img src="../web/favicon.svg" alt="" />unstuck</div>
+      <div class="step">
+        <span class="n" id="n"></span>
+        <div class="cap"><span id="cap"></span><div class="sub" id="sub"></div></div>
+      </div>
+      <div class="frame screen">
+        <div class="bar"><i></i><i></i><i></i><span class="address">localhost:3000</span></div>
+        <img id="screen" alt="" />
+      </div>
+      <div class="label" id="label"></div>
+      <div class="foot" id="foot"></div>
+    </div>
+    <div class="frame help">
+      <div class="bar"><i></i><i></i><i></i><span>unstuck · stuck-shop</span></div>
+      <img id="help" alt="" />
+    </div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const put = async (img, src) => {
+        if (img.dataset.src === src) return;
+        img.dataset.src = src;
+        img.src = src;
+        await img.decode();
+      };
+      // Captions may mark code with `backticks`.
+      const caption = (node, text) => {
+        node.textContent = '';
+        text.split('`').forEach((part, i) => {
+          if (i % 2) node.append(Object.assign(document.createElement('code'), { textContent: part }));
+          else node.append(part);
+        });
+      };
+      window.demo = {
+        /** @param {{ dir: string, frames: { help: string, screen: string, text: string }[], label: string, foot: string, hero: { help: string, screen: string, title: string, sub: string, label: string } }} data */
+        setup(data) {
+          this.data = data;
+          $('label').textContent = data.label;
+          $('foot').textContent = data.foot;
+        },
+        async show(i) {
+          const f = this.data.frames[i];
+          $('n').textContent = String(i + 1);
+          caption($('cap'), f.text);
+          await Promise.all([put($('help'), this.data.dir + f.help), put($('screen'), this.data.dir + f.screen)]);
+          return true;
+        },
+        async hero() {
+          const h = this.data.hero;
+          document.body.classList.add('hero');
+          caption($('cap'), h.title);
+          $('sub').textContent = h.sub;
+          $('label').textContent = h.label;
+          await Promise.all([put($('help'), this.data.dir + h.help), put($('screen'), this.data.dir + h.screen)]);
+          return true;
+        },
+      };
+    </script>
+  </body>
+</html>

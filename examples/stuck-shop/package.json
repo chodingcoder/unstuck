@@ -1,0 +1,10 @@
+{
+  "name": "stuck-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny shop page with one bug, for trying unstuck.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

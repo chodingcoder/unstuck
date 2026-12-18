@@ -1,0 +1,24 @@
+name: CI (macOS)
+
+# macOS runners are not always available to a new account, so this run is manual:
+# GitHub tab → Actions → "CI (macOS)" → Run workflow.
+# Linux and Windows run on every push: see ci.yml.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: macos-latest · node 24
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test

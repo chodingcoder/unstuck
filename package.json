@@ -1,0 +1,53 @@
+{
+  "name": "unstuck",
+  "version": "0.1.0",
+  "description": "Stuck while coding? Share your screen. The AI already on your computer (Claude Code or Codex) looks at it and at your project, tells you what to do, and fixes your code when you press the button.",
+  "keywords": [
+    "ai",
+    "screen-share",
+    "screenshot",
+    "debugging",
+    "developer-tools",
+    "claude",
+    "claude-code",
+    "codex",
+    "coding-assistant",
+    "pair-programming",
+    "help",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chodingcoder/unstuck.git"
+  },
+  "homepage": "https://github.com/chodingcoder/unstuck#readme",
+  "bugs": "https://github.com/chodingcoder/unstuck/issues",
+  "type": "module",
+  "bin": {
+    "unstuck": "bin/unstuck.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "web",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "typecheck": "tsc -p jsconfig.json",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

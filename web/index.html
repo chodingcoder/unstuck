@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>unstuck</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><img src="favicon.svg" alt="" width="22" height="22" /><span>unstuck</span></div>
+      <div class="where">
+        <span id="project" class="project"></span>
+        <span id="ai" class="badge"></span>
+      </div>
+      <div class="top-actions">
+        <button id="new-chat" class="link" hidden></button>
+        <button id="lang" class="link"></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <p id="banner" class="banner" hidden></p>
+
+      <section id="screen" class="card screen">
+        <div id="screen-off" class="screen-off">
+          <h1 id="hero-title"></h1>
+          <p id="hero-text"></p>
+          <button id="share" class="primary big"></button>
+          <p id="share-hint" class="hint"></p>
+          <p id="share-error" class="warn" hidden></p>
+        </div>
+        <div id="screen-on" hidden>
+          <div class="preview">
+            <canvas id="preview" width="640" height="360"></canvas>
+            <span id="live" class="pill"></span>
+          </div>
+          <div class="screen-row">
+            <span id="surface" class="muted"></span>
+            <span class="spacer"></span>
+            <button id="change-share" class="link"></button>
+            <button id="stop-share" class="link"></button>
+          </div>
+          <p id="screen-warn" class="warn" hidden></p>
+        </div>
+      </section>
+
+      <section id="turns" class="turns" aria-live="polite"></section>
+    </main>
+
+    <footer class="composer">
+      <div id="chips" class="chips"></div>
+      <textarea id="note" class="note" rows="3" hidden></textarea>
+      <div class="ask-row">
+        <textarea id="question" rows="1"></textarea>
+        <button id="ask" class="primary"></button>
+      </div>
+      <div class="under">
+        <button id="toggle-note" class="link"></button>
+        <span class="spacer"></span>
+        <span id="privacy" class="muted"></span>
+      </div>
+    </footer>
+
+    <div id="lightbox" class="lightbox" hidden>
+      <button id="lightbox-close" class="lightbox-close"></button>
+      <div id="lightbox-body" class="lightbox-body"></div>
+    </div>
+
+    <video id="video" autoplay muted playsinline hidden></video>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
