@@ -36,9 +36,9 @@ jobs:
         env:
           FAKE_AI_MODE: plain
         run: |
-          set -x
-          # A path that both bash and node understand, on Windows too (D:/a/... instead of /d/a/...).
-          REPO="$(node -p "process.cwd().split(path.sep).join(\"/\")")"
+          # A path that both bash and npm understand. On Windows, Git Bash turns a lone "/" into
+          # "C:/Program Files/Git/" when it is passed to a program, so ask cygpath instead.
+          if command -v cygpath > /dev/null 2>&1; then REPO="$(cygpath -m "$PWD")"; else REPO="$PWD"; fi
           TGZ="$REPO/$(npm pack --silent)"
           mkdir -p "$RUNNER_TEMP/try" && cd "$RUNNER_TEMP/try"
           npm init -y > /dev/null
