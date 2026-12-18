@@ -36,6 +36,7 @@ jobs:
         env:
           FAKE_AI_MODE: plain
         run: |
+          set -x
           # A path that both bash and node understand, on Windows too (D:/a/... instead of /d/a/...).
           REPO="$(node -p "process.cwd().split(path.sep).join(\"/\")")"
           TGZ="$REPO/$(npm pack --silent)"
